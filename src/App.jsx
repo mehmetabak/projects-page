@@ -24,6 +24,8 @@ function ProjectPage() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
   const [isExternalLink, setIsExternalLink] = useState(false);
+  const [sortOrder, setSortOrder] = useState('newest');
+  const [showBookmarksOnly, setShowBookmarksOnly] = useState(false);
 
   // Tema optimizasyonu
   useEffect(() => {
@@ -75,11 +77,18 @@ function ProjectPage() {
   const filteredProjects = useMemo(() => {
     const term = searchTerm.toLowerCase().replace('#', '');
     const lang = i18n.language;
+    let bookmarks = [];
+    try {
+      bookmarks = JSON.parse(localStorage.getItem('bookmarks') || '[]');
+    } catch {
+      bookmarks = [];
+    }
     
     return projectCategories.reduce((acc, category) => {
       if (activeCategory !== 'All' && category !== activeCategory) return acc;
       
       const filtered = projectsData[category].filter(project => {
+        if (showBookmarksOnly && !bookmarks.includes(project.id)) return false;
         if (!term) return true;
         
         return (
@@ -87,12 +96,17 @@ function ProjectPage() {
           project.summary[lang]?.toLowerCase().includes(term) ||
           project.tags.some(tag => tag.toLowerCase().includes(term))
         );
+      }).sort((a, b) => {
+        if (sortOrder === 'title') {
+          return (a.title[lang] || '').localeCompare(b.title[lang] || '');
+        }
+        return (b.year || 0) - (a.year || 0);
       });
       
       if (filtered.length > 0) acc[category] = filtered;
       return acc;
     }, {});
-  }, [searchTerm, activeCategory, i18n.language, projectCategories]);
+  }, [searchTerm, activeCategory, i18n.language, projectCategories, sortOrder, showBookmarksOnly]);
 
   const handleProjectSelect = (project, category, shouldNavigate = true) => {
     const projectList = filteredProjects[category] || projectsData[category] || [];
@@ -214,15 +228,40 @@ function ProjectPage() {
       />
       
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <CategoryFilters
-          categories={projectCategories}
-          activeCategory={activeCategory}
-          setActiveCategory={setActiveCategory}
-          projectCounts={projectCategories.reduce((acc, cat) => {
-            acc[cat] = filteredProjects[cat]?.length || 0;
-            return acc;
-          }, {})}
-        />
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
+          <CategoryFilters
+            categories={projectCategories}
+            activeCategory={activeCategory}
+            setActiveCategory={setActiveCategory}
+            projectCounts={projectCategories.reduce((acc, cat) => {
+              acc[cat] = projectsData[cat]?.length || 0;
+              return acc;
+            }, {})}
+          />
+          <div className="flex items-center gap-2 ml-auto">
+            <button
+              type="button"
+              aria-pressed={showBookmarksOnly}
+              onClick={() => setShowBookmarksOnly(current => !current)}
+              className={`px-3 py-2 text-sm rounded-lg border transition-colors ${
+                showBookmarksOnly
+                  ? 'bg-primary text-white border-primary'
+                  : 'bg-card text-secondary border-border hover:border-primary/40'
+              }`}
+            >
+              {t('bookmarks')}
+            </button>
+            <select
+              aria-label={t('sortBy')}
+              value={sortOrder}
+              onChange={(event) => setSortOrder(event.target.value)}
+              className="px-3 py-2 text-sm bg-card border border-border rounded-lg text-primary-text focus:outline-none focus:ring-2 focus:ring-primary"
+            >
+              <option value="newest">{t('newestFirst')}</option>
+              <option value="title">{t('titleAZ')}</option>
+            </select>
+          </div>
+        </div>
         
         <AnimatePresence mode="wait">
           {hasResults ? (

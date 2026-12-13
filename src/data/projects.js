@@ -335,6 +335,153 @@ export const projectsData = {
       year: 2024
     }
   ],
+  "Recent Projects": [
+    {
+      id: "recent-01",
+      title: { tr: "MyQueue", en: "MyQueue" },
+      summary: {
+        tr: "Filmleri, dizileri ve kitapları tek takvim görünümünde organize eden modern bir PWA.",
+        en: "A modern PWA that organizes movies, TV series, and books in one calendar view."
+      },
+      image: "https://i.imgur.com/Hl46nTs.png",
+      link: "https://my-queue-gray.vercel.app",
+      github: "https://github.com/mehmetabak/MyQueue",
+      description: {
+        tr: "## MyQueue\n\nİzlenecek veya okunacak içerikleri tek bir takvim üzerinde düzenleyen progressive web uygulaması.\n\n### Özellikler\n- Film, dizi ve kitap takibi\n- Takvim tabanlı planlama\n- PWA desteği\n- Mobil uyumlu arayüz\n\n### Teknolojiler\n- JavaScript\n- Progressive Web App",
+        en: "## MyQueue\n\nA progressive web app for planning movies, TV series, and books from a single calendar.\n\n### Features\n- Movie, series, and book tracking\n- Calendar-based planning\n- PWA support\n- Mobile-friendly interface\n\n### Technologies\n- JavaScript\n- Progressive Web App"
+      },
+      tags: ["javascript", "pwa", "calendar", "media"],
+      year: 2026,
+      featured: true,
+      status: "completed"
+    },
+    {
+      id: "recent-02",
+      title: { tr: "Liars Deck", en: "Liars Deck" },
+      summary: {
+        tr: "Tarayıcıda oynanan, blöf ve Rus ruleti temalı 3D kart oyunu.",
+        en: "A browser-based 3D bluffing and Russian roulette card game."
+      },
+      image: "https://i.imgur.com/Hl46nTs.png",
+      link: "https://liars-deck-puce.vercel.app",
+      github: "https://github.com/mehmetabak/liars-deck",
+      description: {
+        tr: "## Liars Deck\n\nGerçek zamanlı blöf mekanikleri ve 3D kart deneyimi sunan tarayıcı oyunu.\n\n### Özellikler\n- 3D oyun sahnesi\n- Blöf kart oyunu mekaniği\n- Tarayıcıda gerçek zamanlı oynama\n\n### Teknolojiler\n- JavaScript\n- Web 3D teknolojileri",
+        en: "## Liars Deck\n\nA browser card game featuring real-time bluff mechanics and a 3D play experience.\n\n### Features\n- 3D game scene\n- Bluff card game mechanics\n- Real-time browser gameplay\n\n### Technologies\n- JavaScript\n- Web 3D technologies"
+      },
+      tags: ["javascript", "game", "3d", "cards"],
+      year: 2026,
+      featured: true,
+      status: "completed"
+    },
+    {
+      id: "recent-03",
+      title: { tr: "CV - Takvim", en: "Calendar CV" },
+      summary: {
+        tr: "Ajanda ve takvim odaklı kişisel planlama aracı.",
+        en: "A personal planning tool built around schedules and a calendar."
+      },
+      image: "https://i.imgur.com/Hl46nTs.png",
+      link: "https://calendar.mehmetabak.space/",
+      github: "https://github.com/mehmetabak/cvs",
+      description: {
+        tr: "## CV Takvim\n\nPlanlama ve takvim deneyimini kişisel bir görünümle birleştiren web uygulaması.\n\n### Teknolojiler\n- JavaScript\n- Web API'leri",
+        en: "## Calendar CV\n\nA web app combining personal content with schedule and calendar planning.\n\n### Technologies\n- JavaScript\n- Web APIs"
+      },
+      tags: ["javascript", "calendar", "planning", "pwa"],
+      year: 2026,
+      status: "completed"
+    },
+    {
+      id: "recent-04",
+      title: { tr: "Tolino", en: "Tolino" },
+      summary: {
+        tr: "Kitap okuma ve dijital kütüphane deneyimine odaklanan web uygulaması.",
+        en: "A web app focused on reading experiences and digital library workflows."
+      },
+      image: "https://i.imgur.com/Hl46nTs.png",
+      link: "https://tolino.vercel.app",
+      github: "https://github.com/mehmetabak/tolino",
+      description: {
+        tr: "## Tolino\n\nDijital kitap ve okuma deneyimini tarayıcı üzerinde sunan proje.\n\n### Teknolojiler\n- JavaScript\n- Modern web arayüzleri",
+        en: "## Tolino\n\nA browser-based project for digital books and reading experiences.\n\n### Technologies\n- JavaScript\n- Modern web interfaces"
+      },
+      tags: ["javascript", "books", "library", "reader"],
+      year: 2026,
+      status: "completed"
+    },
+    {
+      id: "recent-05",
+      title: { tr: "L-Tree", en: "L-Tree" },
+      summary: {
+        tr: "Ağaç yapılarını görselleştiren etkileşimli web deneyimi.",
+        en: "An interactive web experience for visualizing tree structures."
+      },
+      image: "https://i.imgur.com/Hl46nTs.png",
+      link: "https://l-tree.vercel.app",
+      github: "https://github.com/mehmetabak/L-tree",
+      description: {
+        tr: "## L-Tree\n\nİlişkisel ve hiyerarşik verileri görsel olarak incelemeyi sağlayan web uygulaması.\n\n### Özellikler\n- Etkileşimli ağaç görselleştirme\n- Responsive arayüz\n\n### Teknolojiler\n- JavaScript",
+        en: "## L-Tree\n\nA web application for visually exploring relational and hierarchical data.\n\n### Features\n- Interactive tree visualization\n- Responsive interface\n\n### Technologies\n- JavaScript"
+      },
+      tags: ["javascript", "visualization", "tree", "data"],
+      year: 2026,
+      status: "completed"
+    },
+    {
+      id: "recent-06",
+      title: { tr: "Kurbaga Lab", en: "Kurbaga Lab" },
+      summary: {
+        tr: "Deneysel web fikirlerini test etmek için geliştirilen laboratuvar sitesi.",
+        en: "A laboratory website for testing experimental web ideas."
+      },
+      image: "https://i.imgur.com/Hl46nTs.png",
+      link: "https://kurbaga-lab.vercel.app",
+      github: "https://github.com/mehmetabak/kurbaga-lab",
+      description: {
+        tr: "## Kurbaga Lab\n\nDeneysel etkileşimler ve web prototipleri için geliştirilmiş proje ortamı.\n\n### Teknolojiler\n- JavaScript\n- Modern tarayıcı API'leri",
+        en: "## Kurbaga Lab\n\nA project environment for experimental interactions and web prototypes.\n\n### Technologies\n- JavaScript\n- Modern browser APIs"
+      },
+      tags: ["javascript", "experiment", "prototype", "web"],
+      year: 2026,
+      status: "completed"
+    },
+    {
+      id: "recent-07",
+      title: { tr: "Anatomy", en: "Anatomy" },
+      summary: {
+        tr: "Anatomik görselleştirme ve web tabanlı etkileşimler üzerine TypeScript projesi.",
+        en: "A TypeScript project for anatomy visualization and web interactions."
+      },
+      image: "https://i.imgur.com/Hl46nTs.png",
+      github: "https://github.com/mehmetabak/Anatomy",
+      description: {
+        tr: "## Anatomy\n\nAnatomik içerikleri tarayıcı üzerinde sunmak için geliştirilen deneysel proje.\n\n### Teknolojiler\n- TypeScript",
+        en: "## Anatomy\n\nAn experimental project for presenting anatomical content in the browser.\n\n### Technologies\n- TypeScript"
+      },
+      tags: ["typescript", "anatomy", "visualization"],
+      year: 2026,
+      status: "in-progress"
+    },
+    {
+      id: "recent-08",
+      title: { tr: "Ses Kaydedici", en: "Audio Recorder" },
+      summary: {
+        tr: "Tarayıcı üzerinden ses kaydı yapan, basit ve hızlı web aracı.",
+        en: "A simple and fast web tool for recording audio in the browser."
+      },
+      image: "https://i.imgur.com/Hl46nTs.png",
+      link: "https://recorder-ten.vercel.app",
+      github: "https://github.com/mehmetabak/recorder",
+      description: {
+        tr: "## Ses Kaydedici\n\nWeb tarayıcısındaki medya API'lerini kullanarak ses kaydı yapmaya ve indirmeye yardımcı olan araç.\n\n### Teknolojiler\n- JavaScript\n- MediaRecorder API",
+        en: "## Audio Recorder\n\nA tool for recording and downloading audio with browser media APIs.\n\n### Technologies\n- JavaScript\n- MediaRecorder API"
+      },
+      tags: ["javascript", "audio", "mediarecorder", "tool"],
+      year: 2025,
+      status: "completed"
+    }
+  ],
   "Mobile Apps": [
     {
       id: "mobile-01",

@@ -100,7 +100,7 @@ const MarkdownRenderer = ({ content, className = "" }) => {
 };
 
 const ProjectCard = ({ project, onSelect, setSearchTerm, index = 0 }) => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const [imageLoaded, setImageLoaded] = useState(false);
   const [showFullSummary, setShowFullSummary] = useState(false);
@@ -220,7 +220,7 @@ const ProjectCard = ({ project, onSelect, setSearchTerm, index = 0 }) => {
               onClick={toggleSummary}
               className="text-primary text-xs font-medium mt-2 hover:text-primary/80 transition-colors"
             >
-              {showFullSummary ? 'Show Less' : 'Read More'}
+              {showFullSummary ? t('showLess') : t('readMore')}
             </motion.button>
           )}
         </div>
@@ -249,7 +249,7 @@ const ProjectCard = ({ project, onSelect, setSearchTerm, index = 0 }) => {
           <div className="flex items-center gap-2">
             {project.featured && (
               <span className="text-xs bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 px-2 py-1 rounded-full">
-                ⭐ Featured
+                ⭐ {t('featured')}
               </span>
             )}
             {project.status && (
@@ -260,8 +260,8 @@ const ProjectCard = ({ project, onSelect, setSearchTerm, index = 0 }) => {
                   ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400'
                   : 'bg-orange-500/10 text-orange-600 dark:text-orange-400'
               }`}>
-                {project.status === 'completed' ? '✓ Complete' : 
-                 project.status === 'in-progress' ? '⚡ In Progress' : '📋 Planning'}
+                {project.status === 'completed' ? `✓ ${t('complete')}` :
+                 project.status === 'in-progress' ? `⚡ ${t('inProgress')}` : `📋 ${t('planning')}`}
               </span>
             )}
           </div>
