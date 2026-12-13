@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Routes, Route, useNavigate, useParams, useLocation } from 'react-router-dom'; 
+import { FiSearch } from 'react-icons/fi';
 
 import Header from './components/Header';
 import ProjectCategory from './components/ProjectCategory';
@@ -294,7 +295,7 @@ function ProjectPage() {
               className="text-center py-20"
             >
               <div className="max-w-md mx-auto">
-                <div className="text-6xl mb-4 opacity-20">🔍</div>
+                <FiSearch aria-hidden="true" className="mx-auto mb-4 text-secondary opacity-40" size={40} />
                 <h2 className="text-2xl font-semibold font-display text-primary-text mb-2">
                   {t('noResultsTitle')}
                 </h2>
