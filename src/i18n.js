@@ -30,6 +30,8 @@ i18n
           complete: 'Complete',
           inProgress: 'In progress',
           planning: 'Planning',
+          projectSingular: 'project',
+          projectPlural: 'projects',
           projectCount: '{{count}} project',
           projectCount_plural: '{{count}} projects',
           
@@ -104,6 +106,16 @@ i18n
             tools: 'Tools & Utilities',
             games: 'Games',
             other: 'Other'
+          },
+          categoryNames: {
+            'ai-data': 'AI & Data',
+            'web-apps': 'Web Applications',
+            games: 'Games & Interactive',
+            'developer-tools': 'Developer Tools',
+            'automation-bots': 'Automation & Bots',
+            'browser-extensions': 'Browser Extensions',
+            'creative-media': 'Creative & Media',
+            education: 'Education'
           }
         }
       },
@@ -129,6 +141,8 @@ i18n
           complete: 'Tamamlandı',
           inProgress: 'Devam ediyor',
           planning: 'Planlanıyor',
+          projectSingular: 'proje',
+          projectPlural: 'proje',
           projectCount: '{{count}} proje',
           projectCount_plural: '{{count}} proje',
           
@@ -203,6 +217,16 @@ i18n
             tools: 'Araçlar ve Yardımcılar',
             games: 'Oyunlar',
             other: 'Diğer'
+          },
+          categoryNames: {
+            'ai-data': 'Yapay Zekâ ve Veri',
+            'web-apps': 'Web Uygulamaları',
+            games: 'Oyunlar ve Etkileşimli',
+            'developer-tools': 'Geliştirici Araçları',
+            'automation-bots': 'Otomasyon ve Botlar',
+            'browser-extensions': 'Tarayıcı Eklentileri',
+            'creative-media': 'Yaratıcı Medya',
+            education: 'Eğitim'
           }
         }
       }

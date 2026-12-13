@@ -228,7 +228,7 @@ function ProjectPage() {
       />
       
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <div className="flex flex-col gap-3 mb-8">
           <CategoryFilters
             categories={projectCategories}
             activeCategory={activeCategory}
@@ -238,7 +238,7 @@ function ProjectPage() {
               return acc;
             }, {})}
           />
-          <div className="flex items-center gap-2 ml-auto">
+          <div className="flex items-center justify-end gap-2">
             <button
               type="button"
               aria-pressed={showBookmarksOnly}

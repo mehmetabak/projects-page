@@ -1,47 +1,33 @@
 // src/components/CategoryFilters.jsx
-import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
 const CategoryFilters = ({ categories, activeCategory, setActiveCategory, projectCounts = {} }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto pb-2">
+    <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
       <button
+        type="button"
+        aria-pressed={activeCategory === 'All'}
         onClick={() => setActiveCategory('All')}
-        className={`relative px-4 py-2 text-sm font-semibold rounded-full transition-colors whitespace-nowrap
-          ${activeCategory === 'All' ? 'text-primary-text' : 'text-secondary hover:text-primary-text'}`}
+        className={`relative px-3.5 py-2 text-sm font-medium rounded-full border transition-colors whitespace-nowrap
+          ${activeCategory === 'All' ? 'bg-primary text-white border-primary' : 'bg-card text-secondary border-border hover:text-primary-text hover:border-primary/40'}`}
       >
-        {activeCategory === 'All' && (
-          <motion.div
-            layoutId="activePill"
-            className="absolute inset-0 bg-primary rounded-full"
-            style={{ borderRadius: 9999 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-          />
-        )}
-        <span className="relative z-10">{t('allCategories')}</span>
+        {t('allCategories')}
+        <span className="ml-1.5 opacity-75">({Object.values(projectCounts).reduce((sum, count) => sum + count, 0)})</span>
       </button>
       {categories.map(category => (
         <button
           key={category}
+          type="button"
+          aria-pressed={activeCategory === category}
           onClick={() => setActiveCategory(category)}
-          className={`relative px-4 py-2 text-sm font-semibold rounded-full transition-colors whitespace-nowrap
-            ${activeCategory === category ? 'text-primary-text' : 'text-secondary hover:text-primary-text'}`}
+          className={`relative px-3.5 py-2 text-sm font-medium rounded-full border transition-colors whitespace-nowrap
+            ${activeCategory === category ? 'bg-primary text-white border-primary' : 'bg-card text-secondary border-border hover:text-primary-text hover:border-primary/40'}`}
         >
-          {activeCategory === category && (
-            <motion.div
-              layoutId="activePill"
-              className="absolute inset-0 bg-primary rounded-full"
-              style={{ borderRadius: 9999 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-            />
+          {t(`categoryNames.${category}`)}
+          {projectCounts[category] !== undefined && (
+            <span className="ml-1.5 opacity-75">({projectCounts[category]})</span>
           )}
-          <span className="relative z-10">
-            {category}
-            {projectCounts[category] !== undefined && (
-              <span className="ml-1.5 opacity-70">({projectCounts[category]})</span>
-            )}
-          </span>
         </button>
       ))}
     </div>
