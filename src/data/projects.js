@@ -495,19 +495,62 @@ const projectsById = new Map(
     .flat()
     .map(project => [project.id, project])
 );
+const projectImages = {
+  'ai-01': 'https://i.imgur.com/hZ8E8Oz.png',
+  'extension-01': 'https://i.imgur.com/7ekZ74N.png',
+  'extension-02': 'https://i.imgur.com/pXU4g7Y.png',
+  'automation-01': 'https://i.imgur.com/YFJN1gk.png',
+  'meta-01': 'https://i.imgur.com/lGA2GIs.png',
+  'web-01': 'https://i.imgur.com/Hl46nTs.png',
+  'web-02': 'https://i.imgur.com/Hl46nTs.png',
+  'web-03': 'https://i.imgur.com/Hl46nTs.png',
+  'web-04': 'https://i.imgur.com/Hl46nTs.png',
+  'web-05': 'https://i.imgur.com/mYDzETN.png',
+  'web-06': 'https://i.imgur.com/Hl46nTs.png',
+  'web-07': 'https://i.imgur.com/Hl46nTs.png',
+  'web-08': 'https://i.imgur.com/Hl46nTs.png',
+  'web-09': 'https://i.imgur.com/Hl46nTs.png',
+  'java-01': 'https://i.imgur.com/Hl46nTs.png',
+  'java-02': 'https://i.imgur.com/w5Wi98G.png',
+  'python-01': 'https://i.imgur.com/Hl46nTs.png',
+  'recent-01': 'https://i.imgur.com/Hl46nTs.png',
+  'recent-02': 'https://i.imgur.com/Hl46nTs.png',
+  'recent-03': 'https://i.imgur.com/Hl46nTs.png',
+  'recent-04': 'https://i.imgur.com/Hl46nTs.png',
+  'recent-05': 'https://i.imgur.com/Hl46nTs.png',
+  'recent-06': 'https://i.imgur.com/Hl46nTs.png',
+  'recent-07': 'https://i.imgur.com/Hl46nTs.png',
+  'recent-08': 'https://i.imgur.com/Hl46nTs.png',
+  'mobile-01': 'https://i.imgur.com/Hl46nTs.png'
+};
+const svgArtworkProjectIds = new Set([
+  'recent-01', 'recent-02', 'recent-03', 'recent-04',
+  'recent-05', 'recent-06', 'recent-07', 'recent-08'
+]);
+const recentProjectIds = new Set(
+  projectsByOriginalCategory['Recent Projects'].map(project => project.id)
+);
 const assignedProjectIds = Object.values(categoryAssignments).flat();
 
 if (
   assignedProjectIds.length !== projectsById.size ||
   new Set(assignedProjectIds).size !== assignedProjectIds.length ||
-  assignedProjectIds.some(projectId => !projectsById.has(projectId))
+  assignedProjectIds.some(projectId => !projectsById.has(projectId)) ||
+  Object.keys(projectImages).length !== projectsById.size ||
+  Object.keys(projectImages).some(projectId => !projectsById.has(projectId)) ||
+  [...svgArtworkProjectIds].some(projectId => !recentProjectIds.has(projectId)) ||
+  [...recentProjectIds].some(projectId => !svgArtworkProjectIds.has(projectId))
 ) {
-  throw new Error('Project categories must include every project exactly once.');
+  throw new Error('Project data must include every project, image, and recent SVG artwork exactly once.');
 }
 
 export const projectsData = Object.fromEntries(
   Object.entries(categoryAssignments).map(([category, projectIds]) => [
     category,
-    projectIds.map(projectId => projectsById.get(projectId))
+    projectIds.map(projectId => ({
+      ...projectsById.get(projectId),
+      image: projectImages[projectId],
+      useSvgArtwork: svgArtworkProjectIds.has(projectId)
+    }))
   ])
 );
