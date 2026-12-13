@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useState, useMemo, useCallback } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import ImageWithFallback from './ImageWithFallback';
 import ProjectArtwork from './ProjectArtwork';
 
 const itemVariants = {
@@ -152,11 +153,19 @@ const ProjectCard = ({ project, onSelect, setSearchTerm, index = 0 }) => {
     >
       {/* Image Section */}
       <div className="relative h-44 overflow-hidden bg-slate-950">
-        <ProjectArtwork
-          project={project}
-          title={title}
-          className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]"
-        />
+        {project.useSvgArtwork ? (
+          <ProjectArtwork
+            project={project}
+            title={title}
+            className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <ImageWithFallback
+            src={project.image}
+            alt={title}
+            className="h-full w-full"
+          />
+        )}
 
         {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

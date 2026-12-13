@@ -20,7 +20,7 @@ The application is a Single Page Application (SPA) that features smooth animatio
 
 -   **Dynamic Filtering & Search**: Instantly filter projects by category or search by title, summary, or tags.
 -   **Purpose-Based Categories**: Projects are grouped by what they do, rather than by language or recency.
--   **Original SVG Artwork**: Every project gets a distinct, locally rendered cover illustration based on its subject and identity.
+-   **Recent Project SVG Artwork**: Recent projects use distinct, locally rendered cover illustrations; other projects retain their existing images.
 -   **Smooth Animations**: Seamless page and component transitions powered by `Framer Motion`.
 -   **Deep Linking & Routing**: Each project has a unique URL (`/projects/:projectId`), making them shareable and SEO-friendly. The app correctly handles direct navigation to a project.
 -   **Dark / Light Mode**: A user-toggleable theme that's saved to local storage.
