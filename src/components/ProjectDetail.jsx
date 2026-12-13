@@ -8,6 +8,7 @@ import { FiX, FiMaximize2, FiMinimize2, FiShare2, FiExternalLink, FiChevronLeft,
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import ImageWithFallback from './ImageWithFallback';
+import ProjectArtwork from './ProjectArtwork';
 
 const MIN_WIDTH_PX = 450;
 const MAX_WIDTH_RATIO = 0.9;
@@ -75,7 +76,6 @@ const ProjectDetail = ({
   const [isFullScreen, setIsFullScreen] = useState(forceFullscreen);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [copyNotification, setCopyNotification] = useState('');
-  const [imageStatus, setImageStatus] = useState('loading'); // 'loading', 'loaded', 'error'
   const [readingTime, setReadingTime] = useState(0);
   
   const constraintsRef = useRef(null);
@@ -249,7 +249,6 @@ const ProjectDetail = ({
       setIsBookmarked(false);
     }
 
-    setImageStatus('loading');
     scrollableContentRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   }, [project?.id]);
 
@@ -453,25 +452,13 @@ const ProjectDetail = ({
                     transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                     className="group relative overflow-hidden bg-card rounded-xl shadow-lg border border-border/50 mb-6"
                   >
-                    <ImageWithFallback 
-                      src={project.image} 
-                      alt={project.title?.[lang] || 'Project image'} 
-                      className={`w-full aspect-video object-cover transition-all duration-700 ${
-                        imageStatus === 'loading' 
-                          ? 'scale-105 blur-md' 
-                          : 'scale-100 blur-0 group-hover:scale-105'
-                      }`}
-                      onLoad={() => setImageStatus('loaded')}
-                      onError={() => setImageStatus('error')}
+                    <ProjectArtwork
+                      project={project}
+                      title={project.title?.[lang] || 'Project image'}
+                      className="w-full aspect-video transition-transform duration-700 group-hover:scale-[1.02]"
                     />
-                    
+
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
-                    
-                    {imageStatus === 'loading' && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-panel/20 backdrop-blur-sm">
-                        <div className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent"></div>
-                      </div>
-                    )}
                   </motion.div>
                 
                   <motion.div 

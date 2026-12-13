@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useState, useMemo, useCallback } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import ImageWithFallback from './ImageWithFallback';
+import ProjectArtwork from './ProjectArtwork';
 
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -102,7 +102,6 @@ const MarkdownRenderer = ({ content, className = "" }) => {
 const ProjectCard = ({ project, onSelect, setSearchTerm, index = 0 }) => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
-  const [imageLoaded, setImageLoaded] = useState(false);
   const [showFullSummary, setShowFullSummary] = useState(false);
 
   // Memoized values for performance
@@ -152,23 +151,13 @@ const ProjectCard = ({ project, onSelect, setSearchTerm, index = 0 }) => {
       whileTap={{ scale: 0.98 }}
     >
       {/* Image Section */}
-      <div className="relative overflow-hidden">
-        <ImageWithFallback 
-          src={project.image} 
-          alt={title}
-          className={`w-full h-44 object-cover transition-all duration-500 ${
-            imageLoaded ? 'group-hover:scale-110' : 'scale-110 blur-sm'
-          }`}
-          onLoad={() => setImageLoaded(true)}
+      <div className="relative h-44 overflow-hidden bg-slate-950">
+        <ProjectArtwork
+          project={project}
+          title={title}
+          className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        
-        {/* Loading overlay */}
-        {!imageLoaded && (
-          <div className="absolute inset-0 flex items-center justify-center bg-bg/50">
-            <div className="animate-spin rounded-full h-6 w-6 border-2 border-primary border-t-transparent"></div>
-          </div>
-        )}
-        
+
         {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         
