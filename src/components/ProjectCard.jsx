@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useState, useMemo, useCallback } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { FiCalendar, FiCheckCircle, FiClock, FiStar } from 'react-icons/fi';
 import ImageWithFallback from './ImageWithFallback';
 import ProjectArtwork from './ProjectArtwork';
 
@@ -246,20 +247,26 @@ const ProjectCard = ({ project, onSelect, setSearchTerm, index = 0 }) => {
         <div className="flex items-center justify-between mt-3 pt-3 border-t border-border/30">
           <div className="flex items-center gap-2">
             {project.featured && (
-              <span className="text-xs bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 px-2 py-1 rounded-full">
-                ⭐ {t('featured')}
+              <span className="inline-flex items-center gap-1 text-xs bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 px-2 py-1 rounded-full">
+                <FiStar aria-hidden="true" size={12} />
+                {t('featured')}
               </span>
             )}
             {project.status && (
-              <span className={`text-xs px-2 py-1 rounded-full ${
+              <span className={`inline-flex items-center gap-1 text-xs px-2 py-1 rounded-full ${
                 project.status === 'completed' 
                   ? 'bg-green-500/10 text-green-600 dark:text-green-400'
                   : project.status === 'in-progress'
                   ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400'
                   : 'bg-orange-500/10 text-orange-600 dark:text-orange-400'
               }`}>
-                {project.status === 'completed' ? `✓ ${t('complete')}` :
-                 project.status === 'in-progress' ? `⚡ ${t('inProgress')}` : `📋 ${t('planning')}`}
+                {project.status === 'completed' ? (
+                  <><FiCheckCircle aria-hidden="true" size={12} />{t('complete')}</>
+                ) : project.status === 'in-progress' ? (
+                  <><FiClock aria-hidden="true" size={12} />{t('inProgress')}</>
+                ) : (
+                  <><FiCalendar aria-hidden="true" size={12} />{t('planning')}</>
+                )}
               </span>
             )}
           </div>
