@@ -383,11 +383,11 @@ const ProjectDetail = ({
                     <FiBookmark size={18} fill={isBookmarked ? 'currentColor' : 'none'} />
                   </motion.button>
                   
-                  {project.github && (
+                  {(project.github || project.link?.includes('github.com')) && (
                     <motion.a
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.95 }}
-                      href={project.github}
+                      href={project.github || project.link}
                       target="_blank"
                       rel="noopener noreferrer"
                       title={t('viewGithub') || 'View on GitHub'}
@@ -397,7 +397,7 @@ const ProjectDetail = ({
                     </motion.a>
                   )}
                   
-                  {project.link && (
+                  {project.link && !project.link.includes('github.com') && (
                     <motion.a
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.95 }}

@@ -8,9 +8,9 @@ const Header = ({ theme, toggleTheme, searchTerm, setSearchTerm }) => {
   return (
     <header className="sticky top-0 z-30 w-full bg-bg/80 backdrop-blur-xl border-b border-border">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-3 items-center h-16 gap-4">
+        <div className="grid grid-cols-[auto_1fr_auto] sm:grid-cols-3 items-center h-16 gap-2 sm:gap-4">
           <div className="flex justify-start">
-            <h1 className="text-xl sm:text-2xl font-bold font-display text-primary-text flex-shrink-0 truncate">
+            <h1 className="text-base sm:text-2xl font-bold font-display text-primary-text flex-shrink-0 truncate max-w-24 sm:max-w-none">
               {t('headerTitle')}
             </h1>
           </div>
